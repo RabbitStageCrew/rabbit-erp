@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.name }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h1 class="mb-1">{{ event.name }}</h1>
+
+        <div class="text-secondary">
+            {{ event.event_number }}
+        </div>
+
+    </div>
+
+    <div>
+
+        {% if event.status == "NEW" %}
+            <span class="badge bg-success fs-6">Nowy</span>
+
+        {% elif event.status == "CONFIRMED" %}
+            <span class="badge bg-primary fs-6">Potwierdzony</span>
+
+        {% elif event.status == "IN_PROGRESS" %}
+            <span class="badge bg-warning text-dark fs-6">W realizacji</span>
+
+        {% elif event.status == "COMPLETED" %}
+            <span class="badge bg-info text-dark fs-6">Zakończony</span>
+
+        {% else %}
+            <span class="badge bg-secondary fs-6">Rozliczony</span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <!-- Lokalizacja -->
+
+    <div class="col-lg-6">
+
+        <div class="card bg-dark border-secondary text-white h-100">
+
+            <div class="card-header text-white fw-bold">
+                📍 Lokalizacja
+            </div>
+
+            <div class="card-body">
+
+                <p><strong>Miasto:</strong> {{ event.city }}</p>
+
+                <p><strong>Obiekt:</strong> {{ event.venue }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Termin -->
+
+    <div class="col-lg-6">
+
+        <div class="card bg-dark border-secondary text-white h-100">
+
+            <div class="card-header text-white fw-bold">
+                🗓 Termin
+            </div>
+
+            <div class="card-body">
+
+                <p><strong>Data:</strong> {{ event.event_date }}</p>
+
+                <p><strong>Start:</strong> {{ event.start_time }}</p>
+
+                <p><strong>Koniec:</strong> {{ event.end_time }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Klient -->
+
+    <div class="col-lg-6">
+
+        <div class="card bg-dark border-secondary text-white h-100">
+
+            <div class="card-header text-white fw-bold">
+                🏢 Klient
+            </div>
+
+            <div class="card-body">
+
+                <p><strong>Firma:</strong> {{ event.company }}</p>
+
+                <p><strong>Kontakt:</strong> {{ event.contact_person }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Organizacja -->
+
+    <div class="col-lg-6">
+
+        <div class="card bg-dark border-secondary text-white h-100">
+
+            <div class="card-header text-white fw-bold">
+                👷 Organizacja
+            </div>
+
+            <div class="card-body">
+
+                <p><strong>Liczba osób:</strong> {{ event.crew_count }}</p>
+
+                <p>
+                    <strong>Transport:</strong>
+                    {% if event.transport_provided %}✅{% else %}❌{% endif %}
+                </p>
+
+                <p>
+                    <strong>Nocleg:</strong>
+                    {% if event.accommodation_provided %}✅{% else %}❌{% endif %}
+                </p>
+
+                <p>
+                    <strong>Posiłki:</strong>
+                    {% if event.food_provided %}✅{% else %}❌{% endif %}
+                </p>
+
+                <p>
+                    <strong>Woda:</strong>
+                    {% if event.water_provided %}✅{% else %}❌{% endif %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Zapotrzebowanie -->
+
+<div class="col-12">
+
+    <div class="card bg-dark border-secondary text-white">
+
+        <div class="card-header text-white fw-bold">
+            👷 Zapotrzebowanie
+        </div>
+
+        <div class="card-body">
+
+            {% if event.requirements.all %}
+
+                <table class="table table-dark table-hover mb-0">
+
+                    <thead>
+
+                        <tr>
+                            <th>Rola</th>
+                            <th>Liczba osób</th>
+                            <th>Stawka</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for req in event.requirements.all %}
+
+                        <tr>
+
+                            <td>{{ req.get_role_display }}</td>
+
+                            <td>{{ req.required_count }}</td>
+
+                            <td>{{ req.hourly_rate }} zł</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="text-secondary">
+
+                    Brak zdefiniowanego zapotrzebowania.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+                    <div class="mt-3">
+
+    <a href="{% url 'requirement_create' event.pk %}"
+       class="btn btn-warning">
+
+        ➕ Dodaj stanowisko
+
+    </a>
+
+</div>
+
+</div>
+<!-- Obsada -->
+
+<div class="col-12">
+
+    <div class="card bg-dark border-secondary text-white">
+
+        <div class="card-header text-white fw-bold">
+            👥 Obsada
+        </div>
+
+        <div class="card-body">
+
+            {% if event.assignments.all %}
+
+                <table class="table table-dark table-hover mb-0">
+
+                    <thead>
+
+                        <tr>
+                            <th>Pracownik</th>
+                            <th>Rola</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for assignment in event.assignments.all %}
+
+                        <tr>
+
+                            <td>{{ assignment.worker }}</td>
+
+                            <td>{{ assignment.worker.get_role_display }}</td>
+
+                            <td>{{ assignment.get_status_display }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="text-secondary">
+
+                    Brak przypisanych pracowników.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Uwagi -->
+
+    <div class="col-12">
+
+        <div class="card bg-dark border-secondary text-white">
+
+            <div class="card-header text-white fw-bold">
+                📝 Uwagi
+            </div>
+
+            <div class="card-body">
+
+                {% if event.client_notes %}
+
+                    {{ event.client_notes|linebreaks }}
+
+                {% else %}
+
+                    <span class="text-secondary">
+                        Brak uwag.
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-4 d-flex gap-2">
+
+    <a href="{% url 'event_list' %}" class="btn btn-secondary">
+        ← Powrót
+    </a>
+
+    <a href="{% url 'event_update' event.pk %}" class="btn btn-warning">
+    ✏️ Edytuj
+</a>
+
+    <a href="#" class="btn btn-info">
+        👷 Obsada
+    </a>
+
+</div>
+
+{% endblock %}

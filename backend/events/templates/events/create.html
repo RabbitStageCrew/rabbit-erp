@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if form.instance.pk %}
+Edytuj Event
+{% else %}
+Nowy Event
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="mb-0">
+            {% if form.instance.pk %}
+                ✏️ Edytuj Event
+            {% else %}
+                ➕ Nowy Event
+            {% endif %}
+        </h1>
+
+        <a href="{% url 'event_list' %}" class="btn btn-secondary">
+            ← Powrót
+        </a>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <!-- Dane podstawowe -->
+
+            <div class="col-lg-6">
+
+                <div class="card bg-dark border-secondary text-white h-100">
+
+                    <div class="card-header fw-bold">
+                        📋 Dane podstawowe
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Numer eventu</label>
+                                {{ form.event_number }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                {{ form.status }}
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nazwa wydarzenia</label>
+                            {{ form.name }}
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Firma</label>
+                                {{ form.company }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Kontakt</label>
+                                {{ form.contact_person }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Lokalizacja -->
+
+            <div class="col-lg-6">
+
+                <div class="card bg-dark border-secondary text-white h-100">
+
+                    <div class="card-header fw-bold">
+                        📍 Lokalizacja
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Miasto</label>
+                                {{ form.city }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Obiekt</label>
+                                {{ form.venue }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Termin -->
+
+            <div class="col-lg-6">
+
+                <div class="card bg-dark border-secondary text-white h-100">
+
+                    <div class="card-header fw-bold">
+                        🗓 Termin
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Data wydarzenia</label>
+                            {{ form.event_date }}
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <label class="form-label">Start</label>
+                                {{ form.start_time }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Koniec</label>
+                                {{ form.end_time }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Organizacja -->
+
+            <div class="col-lg-6">
+
+                <div class="card bg-dark border-secondary text-white h-100">
+
+                    <div class="card-header fw-bold">
+                        👷 Organizacja
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Liczba osób</label>
+                            {{ form.crew_count }}
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="form-check mb-2">
+                                    {{ form.transport_provided }}
+                                    <label class="form-check-label">
+                                        Transport
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    {{ form.food_provided }}
+                                    <label class="form-check-label">
+                                        Posiłki
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="form-check mb-2">
+                                    {{ form.accommodation_provided }}
+                                    <label class="form-check-label">
+                                        Nocleg
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    {{ form.water_provided }}
+                                    <label class="form-check-label">
+                                        Woda
+                                    </label>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Uwagi -->
+
+            <div class="col-12">
+
+                <div class="card bg-dark border-secondary text-white">
+
+                    <div class="card-header fw-bold">
+                        📝 Uwagi
+                    </div>
+
+                    <div class="card-body">
+
+                        {{ form.client_notes }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+
+            <button type="submit" class="btn btn-warning">
+                💾 Zapisz Event
+            </button>
+
+            <a href="{% url 'event_list' %}" class="btn btn-secondary">
+                Anuluj
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

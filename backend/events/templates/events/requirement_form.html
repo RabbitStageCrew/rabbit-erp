@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dodaj stanowisko
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h1 class="mb-4">
+        👷 Dodaj stanowisko
+    </h1>
+
+    <h5 class="text-secondary mb-4">
+        {{ event.name }}
+    </h5>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="card bg-dark border-secondary text-white">
+
+            <div class="card-header fw-bold">
+                Zapotrzebowanie
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Rola
+                    </label>
+                    {{ form.role }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Liczba osób
+                    </label>
+                    {{ form.required_count }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Stawka godzinowa
+                    </label>
+                    {{ form.hourly_rate }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <button class="btn btn-warning">
+                💾 Zapisz
+            </button>
+
+            <a href="{% url 'event_detail' event.pk %}"
+               class="btn btn-secondary">
+                Anuluj
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
